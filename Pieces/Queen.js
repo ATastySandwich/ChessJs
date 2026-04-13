@@ -168,7 +168,6 @@ export default class Queen extends Piece {
     }
 
     getAttackingSquares(board) {
-        // EXACT same fixes applied here (same pattern)
         // I won’t repeat explanation — just identical to above but pushing to attackingSquares
 
         const attackingSquares = [];

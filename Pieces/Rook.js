@@ -33,7 +33,7 @@ export default class Rook extends Piece {
                 if (target != null) {
                     if (target.color === this.color) break;
                     moves.push({ row: r, col: c });
-                    break; // cannot jump over
+                    break;
                 } else {
                     moves.push({ row: r, col: c });
                 }
@@ -71,7 +71,7 @@ export default class Rook extends Piece {
                 attackingSquares.push({ row: r, col: c });
 
                 if (target != null) {
-                    break; // stop at any piece
+                    break; 
                 }
             }
         }

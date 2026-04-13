@@ -69,14 +69,12 @@ export default class Game {
 
         const captured = this.board[row][col];
 
-        // simulate move
         this.board[oldRow][oldCol] = null;
         this.board[row][col] = piece;
         piece.position = { row, col };
 
         const inCheck = this.isKingInCheck(piece.color);
 
-        // undo move
         this.board[oldRow][oldCol] = piece;
         this.board[row][col] = captured;
         piece.position = { row: oldRow, col: oldCol };

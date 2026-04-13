@@ -1,0 +1,21 @@
+div.chessBoard {
+    width: 800px;
+    height: 800px;
+    border: 5px solid #000;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+}
+
+div.chessSquare {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+}

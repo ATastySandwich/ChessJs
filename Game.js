@@ -1,4 +1,5 @@
 import King from "./Pieces/King.js";
+import Pawn from "./Pieces/Pawn.js";
 
 export default class Game {
     constructor(board) {
@@ -29,6 +30,17 @@ export default class Game {
         this.board[row][col] = piece;
         piece.position.row = row;
         piece.position.col = col;
+        console.log("${piece} moved", piece);
+
+        if(piece instanceof Pawn){
+            console.log("Reached if statement");
+            if(piece.color == "white" && piece.position.row == 0){
+                piece.promotion(this.board, piece);
+            }
+            if(piece.color == "black" && piece.position.row == 7){
+                piece.promotion(this.board, piece);
+            }
+        }
 
         this.whiteTurn = !this.whiteTurn;
         return true;
@@ -63,6 +75,7 @@ export default class Game {
 
         return squares;
     }
+
     movePutsKingInCheck(piece, row, col) {
         const oldRow = piece.position.row;
         const oldCol = piece.position.col;
@@ -81,6 +94,11 @@ export default class Game {
 
         return inCheck;
     }
+
+    isCheckMate(color){
+    }
+
+
     isKingInCheck(color) {
         const king = this.findKing(color);
         if (!king) return false;

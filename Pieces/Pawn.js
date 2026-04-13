@@ -1,8 +1,19 @@
 
 import Piece from "../Piece.js"
+import Queen from "./Queen.js"
+
 export default class Pawn extends Piece {
     constructor(color, row, col) {
         super(color, row, col);
+    }
+
+    promotion(board, piece){
+        if(piece.color == "white"){
+            board[piece.position.row][piece.position.col] = new Queen("white", piece.position.row, piece.position.col);
+        }
+        if(piece.color == "black"){
+            board[piece.position.row][piece.position.col] = new Queen("black", piece.position.row, piece.position.col);
+        }
     }
 
     getLegalMoves(board) {

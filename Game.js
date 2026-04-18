@@ -19,7 +19,6 @@ export default class Game {
         const validMoves = piece.getLegalMoves(this.board);
         const isValid = validMoves.some(m => m.row === row && m.col === col);
 
-
         if (!isValid) return false;
 
         if (this.movePutsKingInCheck(piece, row, col)) {
@@ -32,20 +31,28 @@ export default class Game {
         piece.position.col = col;
         console.log("${piece} moved", piece);
 
-        if(piece instanceof Pawn){
+        if (piece instanceof Pawn) {
             console.log("Reached if statement");
-            if(piece.color == "white" && piece.position.row == 0){
+            if (piece.color == "white" && piece.position.row == 0) {
                 piece.promotion(this.board, piece);
             }
-            if(piece.color == "black" && piece.position.row == 7){
+            if (piece.color == "black" && piece.position.row == 7) {
                 piece.promotion(this.board, piece);
             }
         }
 
         this.whiteTurn = !this.whiteTurn;
-        return true;
-    }
 
+        const currentColor = this.whiteTurn ? "white" : "black";
+
+        if (this.isCheckMate(currentColor)) {
+            console.log(`${currentColor} is in checkmate!`);
+        } else if (this.isKingInCheck(currentColor)) {
+            console.log(`${currentColor} is in check!`);
+        }
+        return true;
+
+    }
     findKing(color) {
         for (let row of this.board) {
             for (let piece of row) {
@@ -95,10 +102,27 @@ export default class Game {
         return inCheck;
     }
 
-    isCheckMate(color){
+    isCheckMate(color) {
+        if (!this.isKingInCheck(color)) {
+            return false;
+        }
+
+        for (let row of this.board) {
+            for (let piece of row) {
+                if (!piece || piece.color !== color) continue;
+
+                const moves = piece.getLegalMoves(this.board);
+
+                for (let move of moves) {
+                    if (!this.movePutsKingInCheck(piece, move.row, move.col)) {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
     }
-
-
     isKingInCheck(color) {
         const king = this.findKing(color);
         if (!king) return false;
